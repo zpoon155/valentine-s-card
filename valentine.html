@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💘</title>
+
+<style>
+  body {
+    background-color: #ffe6ee;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .box {
+    background: #fff0f5;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    width: 380px;
+  }
+
+  h2 {
+    color: #b3002d;
+  }
+
+  input {
+    width: 90%;
+    padding: 10px;
+    font-size: 16px;
+    margin-top: 10px;
+  }
+
+  button {
+    padding: 10px 18px;
+    font-size: 16px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  .pink {
+    background-color: #e6396f;
+    color: white;
+  }
+
+  .red {
+    background-color: #b30000;
+    color: white;
+    position: absolute;
+  }
+
+  #buttons {
+    margin-top: 20px;
+    position: relative;
+    height: 80px;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="box" id="stage1">
+  <h2>♥ Calculus Challenge ♥</h2>
+  <p>Use A=1, B=2, … Z=26</p>
+  <p>
+    ∫₀¹ 2 dx<br>
+    ∫₀⁵ 1 dx<br>
+    ∫₀¹³ 1 dx<br>
+    ∫₀³ 3 dx<br>
+    ∫₀¹⁴ 1 dx
+  </p>
+  <input id="answer" placeholder="What does it spell?">
+  <br><br>
+  <button class="pink" onclick="checkAnswer()">Submit</button>
+</div>
+
+<div class="box" id="stage2" style="display:none;">
+  <h2>♥ Will you be my Valentine? ♥</h2>
+  <div id="buttons">
+    <button class="pink" onclick="yes()">YES 💖</button>
+    <button class="red" id="no">NO 💔</button>
+  </div>
+</div>
+
+<script>
+function checkAnswer() {
+  let input = document.getElementById("answer").value
+    .toUpperCase()
+    .replace(/[^A-Z]/g, "");
+
+  if (input === "BEMINE") {
+    document.getElementById("stage1").style.display = "none";
+    document.getElementById("stage2").style.display = "block";
+  } else {
+    alert("Almost… try again 💔");
+  }
+}
+
+const noBtn = document.getElementById("no");
+noBtn.addEventListener("mouseover", () => {
+  noBtn.style.left = Math.random() * 200 + "px";
+  noBtn.style.top = Math.random() * 40 + "px";
+});
+
+function yes() {
+  alert("YAY!!! 💖 You made my day!");
+}
+</script>
+
+</body>
+</html>
